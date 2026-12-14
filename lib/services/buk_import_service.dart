@@ -13,10 +13,10 @@ import '../models/job_model.dart';
 /// status, history, logs and "import now".
 class BukImportService extends ChangeNotifier {
   static const String bukJobId = 'buk_sync';
-  static const String geoVictoriaJobId = 'geovictoria_sync';
+  static const String geoVictoriaJobId = 'geov_sync';
   static const String sclJobId = 'scl_sync';
 
-  /// URL segment under agentjob/ (e.g. 'buk', 'geovictoria').
+  /// URL segment under agentjob/ (e.g. 'buk', 'scl', 'geov').
   final String source;
   final String jobId;
 
@@ -61,14 +61,12 @@ class BukImportService extends ChangeNotifier {
     http.Client? client,
     String? root,
     String? authToken,
-    Future<Map<String, String>> Function()? authHeaders,
-    Future<void> Function()? onUnauthorized,
+    this._authHeaders,
+    this._onUnauthorized,
     this.idlePoll = const Duration(seconds: 60),
     this.runningPoll = const Duration(seconds: 5),
     bool autoStart = true,
   }) : _client = client ?? http.Client(),
-       _authHeaders = authHeaders,
-       _onUnauthorized = onUnauthorized,
        _root =
            root ??
            '${AppConfig.emeBaseUrl}${AppConfig.emeAppPath}/services/module/agentjob',
