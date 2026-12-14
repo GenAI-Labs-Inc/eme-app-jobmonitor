@@ -467,8 +467,9 @@ class AgentJob {
       // Create a default single step reflecting overall job state
       StepStatus defaultStepStatus = StepStatus.pending;
       if (status == JobStatus.running) defaultStepStatus = StepStatus.active;
-      if (status == JobStatus.complete)
+      if (status == JobStatus.complete) {
         defaultStepStatus = StepStatus.succeeded;
+      }
       if (status == JobStatus.error) defaultStepStatus = StepStatus.failed;
 
       steps = [
