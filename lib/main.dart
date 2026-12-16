@@ -90,6 +90,7 @@ class DashboardScreen extends StatefulWidget {
   final JobService? jobService;
   final BukImportService? bukService;
   final BukImportService? sclService;
+  final BukImportService? complianceService;
   final AuthService? auth;
 
   const DashboardScreen({
@@ -100,6 +101,7 @@ class DashboardScreen extends StatefulWidget {
     this.jobService,
     this.bukService,
     this.sclService,
+    this.complianceService,
   });
 
   @override
@@ -110,6 +112,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   late final JobService _jobService;
   late final BukImportService _bukService;
   late final BukImportService _sclService;
+  late final BukImportService _complianceService;
 
   @override
   void initState() {
@@ -133,8 +136,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
           authHeaders: auth?.authHeaders,
           onUnauthorized: auth?.handleUnauthorized,
         );
+    _complianceService =
+        widget.complianceService ??
+        BukImportService.compliance(
+          authHeaders: auth?.authHeaders,
+          onUnauthorized: auth?.handleUnauthorized,
+        );
     _jobService.attachImport(_bukService);
     _jobService.attachImport(_sclService);
+    _jobService.attachImport(_complianceService);
   }
 
   @override
@@ -142,6 +152,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _jobService.dispose();
     _bukService.dispose();
     _sclService.dispose();
+    _complianceService.dispose();
     super.dispose();
   }
 

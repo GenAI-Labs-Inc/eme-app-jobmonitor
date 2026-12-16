@@ -15,6 +15,7 @@ class BukImportService extends ChangeNotifier {
   static const String bukJobId = 'buk_sync';
   static const String geoVictoriaJobId = 'geov_sync';
   static const String sclJobId = 'scl_sync';
+  static const String complianceJobId = 'fulservice_compliance';
 
   /// URL segment under agentjob/ (e.g. 'buk', 'scl', 'geov').
   final String source;
@@ -204,6 +205,35 @@ class BukImportService extends ChangeNotifier {
     agentRole: 'Portal import',
     stepName: 'Import SCL portal',
     icon: Icons.fact_check,
+    client: client,
+    root: root,
+    authToken: authToken,
+    authHeaders: authHeaders,
+    onUnauthorized: onUnauthorized,
+    idlePoll: idlePoll,
+    runningPoll: runningPoll,
+    autoStart: autoStart,
+  );
+
+  /// The compliance view build (same endpoints, under agentjob/compliance).
+  factory BukImportService.compliance({
+    http.Client? client,
+    String? root,
+    String? authToken,
+    Future<Map<String, String>> Function()? authHeaders,
+    Future<void> Function()? onUnauthorized,
+    Duration idlePoll = const Duration(seconds: 60),
+    Duration runningPoll = const Duration(seconds: 5),
+    bool autoStart = true,
+  }) => BukImportService(
+    source: 'compliance',
+    jobId: complianceJobId,
+    title: 'Compliance View',
+    summary: 'Rebuilds headcount, requirements and risk for last month.',
+    agentName: 'Compliance',
+    agentRole: 'Compliance engine',
+    stepName: 'Build compliance view',
+    icon: Icons.rule,
     client: client,
     root: root,
     authToken: authToken,
