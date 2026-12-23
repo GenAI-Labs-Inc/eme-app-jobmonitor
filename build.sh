@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-flutter build web --wasm --base-href /site/jobmonitor/
+flutter build web --wasm --base-href /site/jobmonitor/ --dart-define=EME_BASE_URL=https://fulservice.genailabs.tech
 
 LINK=../../webapp/site/jobmonitor
 # A real folder is only replaced when empty, so no files are lost
